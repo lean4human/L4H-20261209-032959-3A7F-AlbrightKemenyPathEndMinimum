@@ -24,6 +24,30 @@
           "value": "本猜想问，在顶点数固定时，路径端点非边是否使凯梅尼常数的一阶下降最快。"
         }
       },
+      "review": {
+        "boundary_cases": "The path endpoint nonedge requires n ≥ 3. The two possible orders of each chosen pair yield identical perturbations.",
+        "correspondence": {
+          "conclusion": "For each n ≥ 3 the path-end derivative exists and its value is at most the value for each connected simple graph and each distinct pair. This proves attainment because the path and its own endpoint pair belong to the comparison domain.",
+          "correspondence": "Relabel the vertices by Fin n. The symmetric perturbation, degree sums and spectral roots agree throughout a neighborhood of zero. Differentiating the same scalar function and using uniqueness of its derivative gives the manuscript inequality.",
+          "definitions": "Each unordered pair of distinct vertices gives one real direction. Both entries of that pair increase by t and the weighted degrees are recomputed from row sums. For a connected simple graph of order at least three, degrees are positive at zero and remain positive near zero. The real symmetric normalized Laplacian then has all its characteristic roots in ℝ, counted with their multiplicities.",
+          "hypotheses": "The path has ordered labels 0 through n−1. The endpoints become distinct and nonadjacent exactly from order three on. The path and every comparison graph have the same order. The unweighted finite connected simple graph and distinct vertex conditions agree with Sections 1 and 2.",
+          "reviewer": "site-review-vhs7pBs7fCfNNka7UKkp1uRJlpdMnemk6oa44amUY5A",
+          "scope": "Section 3.2, Conjecture 3.5, first sentence, p. 19 in arXiv:2211.01495v2. Its second sentence states cubic growth for the derivative of the path family.",
+          "source_statement": "Section 3.2, Conjecture 3.5, first sentence, p. 19 in arXiv:2211.01495v2. Its second sentence states cubic growth for the derivative of the path family."
+        },
+        "dependencies": "Mathlib finite simple graphs and pathGraph, real characteristic polynomial roots of a real symmetric matrix, and HasDerivAt. The target has no dependency on TrureTuring's refutation.",
+        "domains": "The path has ordered labels 0 through n−1. The endpoints become distinct and nonadjacent exactly from order three on. The path and every comparison graph have the same order. An adjacency decision instance exists on each finite labelled graph. The weights and derivative values are real.",
+        "evidence": {
+          "audit_sha256": "0ff54d5ec80bd3e6fa4b95b0d3bb15ce043336a50f7ac68cd684dd0d3ed360da",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bf605410f9974783e4bcb38e7bf0568b1b249950f17dd40850ee1be308650169"
+        },
+        "nonvacuity": "At zero, connectedness gives a one-dimensional kernel. Near zero, the square-root degree vector still spans the kernel by continuity of a nonzero rank minor. For the orthogonal projection Q onto this smoothly varying line, K(t) = tr((L(t) + Q(t))⁻¹) − 1. This identity gives differentiability near zero and the same derivative from positive t for a nonedge. The path is one of the comparison graphs.",
+        "preparer": "site-publication-0f7fcc0d9a0229266cd520fc2914e827b198f5f6",
+        "reviewer": "site-review-vhs7pBs7fCfNNka7UKkp1uRJlpdMnemk6oa44amUY5A",
+        "source_sha256": "7eff6d0ccfe4e206a3751dd0f714942bc88b79dca1814505d4b348c071164adb",
+        "target_digest": "aa44840cc34d3328fff85dee44314dc074f79fc85de599e3cd12ca99e70a7135"
+      },
       "source": {
         "authors": [
           "Connor Albright",
@@ -39,7 +63,7 @@
         "revision": "0f7fcc0d9a0229266cd520fc2914e827b198f5f6",
         "sha256": "7eff6d0ccfe4e206a3751dd0f714942bc88b79dca1814505d4b348c071164adb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "aa44840cc34d3328fff85dee44314dc074f79fc85de599e3cd12ca99e70a7135"
     }
   }
