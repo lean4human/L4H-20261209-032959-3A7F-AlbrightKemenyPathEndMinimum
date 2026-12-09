@@ -9,5 +9,38 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-032959-3A7F-AlbrightKemenyPathEndMinimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite connected simple undirected graph $G$ and distinct vertices $a,b$, give the unordered pair $\\{a,b\\}$ an additional weight $t$. Thus $A(t)=A_G+t(E_{ab}+E_{ba})$, where $A_G$ is the adjacency matrix and $E_{ij}$ is the matrix unit. Write $D(t)$ for the diagonal matrix of row sums of $A(t)$ and set $L(t)=I-D(t)^{-1/2}A(t)D(t)^{-1/2}$. Define $K(t)$ as the sum of the reciprocals of the nonzero eigenvalues of $L(t)$, with multiplicity, and write $\\partial_{ab}K(G)$ for its derivative at $t=0$.\n\nLet $P_n$ be the path with vertices $0,\\ldots,n-1$ in order. Is it true that for every integer $n\\ge 3$, the derivative $\\partial_{0,n-1}K(P_n)$ exists and attains the minimum over all finite connected simple graphs $G$ of order $n$ and all distinct vertex pairs $\\{a,b\\}$? Equivalently, is\n$$\n\\partial_{0,n-1}K(P_n)\\le \\partial_{ab}K(G)\n$$\nfor every such $G$ and pair with a derivative at zero?",
+          "title": "Does the path-end nonedge minimize the edge derivative of Kemeny’s constant? (Albright et al., Conjecture 3.5)",
+          "value": "The conjecture identifies which graph and vertex pair would produce the steepest first-order decrease of Kemeny’s constant at a fixed order."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限连通无向简单图，$a,b$ 为两个不同顶点。把无序顶点对 $\\{a,b\\}$ 的权重增加 $t$，取 $A(t)=A_G+t(E_{ab}+E_{ba})$，其中 $A_G$ 为邻接矩阵，$E_{ij}$ 为矩阵单位。令 $D(t)$ 为以 $A(t)$ 的各行和为对角元的矩阵，令 $L(t)=I-D(t)^{-1/2}A(t)D(t)^{-1/2}$。定义 $K(t)$ 为 $L(t)$ 的所有非零特征值的倒数之和，按重数计入，记其在 $t=0$ 的导数为 $\\partial_{ab}K(G)$。\n\n设 $P_n$ 为顶点依次为 $0,\\ldots,n-1$ 的路径图。对每个整数 $n\\ge 3$，端点非边的导数 $\\partial_{0,n-1}K(P_n)$ 是否存在，并且是所有 $n$ 阶有限连通简单图 $G$ 及不同顶点对 $\\{a,b\\}$ 的相应导数中的最小值？等价地，对每个上述 $G$ 及在零点有导数的顶点对，是否都有\n$$\n\\partial_{0,n-1}K(P_n)\\le \\partial_{ab}K(G)\n$$",
+          "title": "路径端点非边能否使凯梅尼常数的边导数最小？（Albright 等，猜想 3.5）",
+          "value": "本猜想问，在顶点数固定时，路径端点非边是否使凯梅尼常数的一阶下降最快。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Connor Albright",
+          "Kimberly P. Hadaway",
+          "Ari Holcombe Pomerance",
+          "Joel Jeffries",
+          "Kate J. Lorenzen",
+          "Abigail K. Nix"
+        ],
+        "locator": "§3.2, Conjecture 3.5, first sentence, p. 19. See §1 and §2, pp. 2–4, for the definitions and §3, p. 15, for the derivative of Kemeny’s constant.",
+        "path": "README.md",
+        "prior_credit": "Albright et al. proposed path-end minimality and reported the comparison on small graphs. TrureTuring gives a strict order-23 counterexample using the missing chord between the two attachment vertices of a barbell.",
+        "revision": "0f7fcc0d9a0229266cd520fc2914e827b198f5f6",
+        "sha256": "7eff6d0ccfe4e206a3751dd0f714942bc88b79dca1814505d4b348c071164adb"
+      },
+      "state": "preparing",
+      "target_digest": "aa44840cc34d3328fff85dee44314dc074f79fc85de599e3cd12ca99e70a7135"
+    }
+  }
 }
