@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For a nonedge the starting weight is zero. At zero the adjacency matrix is the original one.",
+      "clause": "pair-perturbation",
+      "conclusion": "Change both adjacency entries by exactly t.",
+      "definitions": "Each unordered pair of distinct vertices gives one real direction. Both entries of that pair increase by t and the weighted degrees are recomputed from row sums.",
+      "dependencies": "Mathlib finite simple graphs and pathGraph, real characteristic polynomial roots of a real symmetric matrix, and HasDerivAt. The target has no dependency on TrureTuring's refutation.",
+      "hypotheses": "G is simple and connected. The pair may be an edge or a nonedge.",
+      "nonvacuity": "Each connected simple graph of order at least three has distinct vertices to choose.",
+      "quantifiers": "For arbitrary G and distinct a,b, the parameter is real.",
+      "scope_and_credit": "Section 3.2, Conjecture 3.5, first sentence, p. 19 in arXiv:2211.01495v2. Its second sentence states cubic growth for the derivative of the path family. Connor Albright, Kimberly P. Hadaway, Ari Holcombe Pomerance, Joel Jeffries, Kate J. Lorenzen and Abigail K. Nix posed the assertion in arXiv:2211.01495v1 (2022) and retained it in v2 (2023), the cited version. TrureTuring independently gives the Lean refutation at order 23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The matrix formula is smooth with respect to t on a sufficiently small neighborhood of zero.",
+      "clause": "normalized-spectrum",
+      "conclusion": "The (i,j) entry is the identity entry minus A(i,j) divided by the product of the square roots of the two degrees.",
+      "definitions": "For a connected simple graph of order at least three, degrees are positive at zero and remain positive near zero. The real symmetric normalized Laplacian then has all its characteristic roots in ℝ, counted with their multiplicities.",
+      "dependencies": "Mathlib finite simple graphs and pathGraph, real characteristic polynomial roots of a real symmetric matrix, and HasDerivAt. The target has no dependency on TrureTuring's refutation.",
+      "hypotheses": "Adjacency remains symmetric and row sums are positive in a neighborhood of zero.",
+      "nonvacuity": "At t=0 it is the normalized Laplacian from the paper.",
+      "quantifiers": "The row sums and normalized Laplacian are taken for each t and for every chosen pair.",
+      "scope_and_credit": "Section 3.2, Conjecture 3.5, first sentence, p. 19 in arXiv:2211.01495v2. Its second sentence states cubic growth for the derivative of the path family. Connor Albright, Kimberly P. Hadaway, Ari Holcombe Pomerance, Joel Jeffries, Kate J. Lorenzen and Abigail K. Nix posed the assertion in arXiv:2211.01495v1 (2022) and retained it in v2 (2023), the cited version. TrureTuring independently gives the Lean refutation at order 23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Connectedness gives one zero eigenvalue and the nonzero eigenvalues remain separated from zero near t=0.",
+      "clause": "kemeny-constant",
+      "conclusion": "Filter zero eigenvalues, take reciprocals and sum with multiplicity.",
+      "definitions": "The characteristic-root multiset encodes algebraic multiplicity. Symmetry ensures real eigenvalues and diagonalizability.",
+      "dependencies": "Mathlib finite simple graphs and pathGraph, real characteristic polynomial roots of a real symmetric matrix, and HasDerivAt. The target has no dependency on TrureTuring's refutation.",
+      "hypotheses": "The normalized Laplacian is symmetric with positive degrees near zero.",
+      "nonvacuity": "At zero, connectedness gives a one-dimensional kernel. Near zero, the square-root degree vector still spans the kernel by continuity of a nonzero rank minor. For the orthogonal projection Q onto this smoothly varying line, K(t) = tr((L(t) + Q(t))⁻¹) − 1. This identity gives differentiability near zero and the same derivative from positive t for a nonedge.",
+      "quantifiers": "Apply the same spectral formula to the path and all comparison graphs.",
+      "scope_and_credit": "Section 3.2, Conjecture 3.5, first sentence, p. 19 in arXiv:2211.01495v2. Its second sentence states cubic growth for the derivative of the path family. Connor Albright, Kimberly P. Hadaway, Ari Holcombe Pomerance, Joel Jeffries, Kate J. Lorenzen and Abigail K. Nix posed the assertion in arXiv:2211.01495v1 (2022) and retained it in v2 (2023), the cited version. TrureTuring independently gives the Lean refutation at order 23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order two has an endpoint edge. Order one has no distinct endpoint pair.",
+      "clause": "path-attainment",
+      "conclusion": "The derivative dP at zero must be attained by perturbing the two path endpoints.",
+      "definitions": "SimpleGraph.pathGraph n has consecutive edges under the Fin n labelling.",
+      "dependencies": "Mathlib finite simple graphs and pathGraph, real characteristic polynomial roots of a real symmetric matrix, and HasDerivAt. The target has no dependency on TrureTuring's refutation.",
+      "hypotheses": "The path has ordered labels 0 through n−1. The endpoints become distinct and nonadjacent exactly from order three on. The path and every comparison graph have the same order.",
+      "nonvacuity": "Every n ≥ 3 supplies a connected path with an endpoint nonedge. The existential derivative witnesses attainment.",
+      "quantifiers": "For each natural order n ≥ 3, existentially quantify a real derivative value dP.",
+      "scope_and_credit": "Section 3.2, Conjecture 3.5, first sentence, p. 19 in arXiv:2211.01495v2. Its second sentence states cubic growth for the derivative of the path family. Connor Albright, Kimberly P. Hadaway, Ari Holcombe Pomerance, Joel Jeffries, Kate J. Lorenzen and Abigail K. Nix posed the assertion in arXiv:2211.01495v1 (2022) and retained it in v2 (2023), the cited version. TrureTuring independently gives the Lean refutation at order 23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite change reported in Table 3 uses a full unit insertion. Here the formula measures the derivative at zero.",
+      "clause": "universal-lower-comparison",
+      "conclusion": "The inequality dP ≤ dG has the paper's minimum direction.",
+      "definitions": "A labelling by Fin n preserves the characteristic roots and the weighted spectral formula. Both pair orders give one perturbation.",
+      "dependencies": "Mathlib finite simple graphs and pathGraph, real characteristic polynomial roots of a real symmetric matrix, and HasDerivAt. The target has no dependency on TrureTuring's refutation.",
+      "hypotheses": "Connected G and a ≠ b, with HasDerivAt at zero supplying dG.",
+      "nonvacuity": "At zero, connectedness gives a one-dimensional kernel. Near zero, the square-root degree vector still spans the kernel by continuity of a nonzero rank minor. For the orthogonal projection Q onto this smoothly varying line, K(t) = tr((L(t) + Q(t))⁻¹) − 1. This identity gives differentiability near zero and the same derivative from positive t for a nonedge.",
+      "quantifiers": "For every connected simple n-vertex graph, distinct pair and actual derivative value dG.",
+      "scope_and_credit": "Section 3.2, Conjecture 3.5, first sentence, p. 19 in arXiv:2211.01495v2. Its second sentence states cubic growth for the derivative of the path family. Connor Albright, Kimberly P. Hadaway, Ari Holcombe Pomerance, Joel Jeffries, Kate J. Lorenzen and Abigail K. Nix posed the assertion in arXiv:2211.01495v1 (2022) and retained it in v2 (2023), the cited version. TrureTuring independently gives the Lean refutation at order 23.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bf605410f9974783e4bcb38e7bf0568b1b249950f17dd40850ee1be308650169",
+  "repository": "lean4human/L4H-20261209-032959-3A7F-AlbrightKemenyPathEndMinimum",
+  "reviewer_operation": "site-review-vhs7pBs7fCfNNka7UKkp1uRJlpdMnemk6oa44amUY5A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v2 paper lists the six authors on p. 1. Sections 1 and 2 define the Kemeny spectral sum and the symmetric single-pair perturbation. Section 3 differentiates that sum and Section 3.2 gives the minimum comparison with path endpoints, 'Conjecture 3.5', on p. 19. Section 3.2, Conjecture 3.5, first sentence, p. 19 in arXiv:2211.01495v2. Its second sentence states cubic growth for the derivative of the path family. At zero, connectedness gives a one-dimensional kernel. Near zero, the square-root degree vector still spans the kernel by continuity of a nonzero rank minor. For the orthogonal projection Q onto this smoothly varying line, K(t) = tr((L(t) + Q(t))⁻¹) − 1. This identity gives differentiability near zero and the same derivative from positive t for a nonedge. Thus existence of a derivative supplies the comparison premise for every graph in the paper's domain. For each n ≥ 3 the path-end derivative exists and its value is at most the value for each connected simple graph and each distinct pair. This proves attainment because the path and its own endpoint pair belong to the comparison domain. The same order, quantifiers, allowed pairs, perturbation, and inequality are present in both language versions and in the frozen target. Connor Albright, Kimberly P. Hadaway, Ari Holcombe Pomerance, Joel Jeffries, Kate J. Lorenzen and Abigail K. Nix posed the assertion in arXiv:2211.01495v1 (2022) and retained it in v2 (2023), the cited version. TrureTuring independently gives the Lean refutation at order 23.",
+  "source_digest": "7eff6d0ccfe4e206a3751dd0f714942bc88b79dca1814505d4b348c071164adb",
+  "target_id": "proposition"
+}

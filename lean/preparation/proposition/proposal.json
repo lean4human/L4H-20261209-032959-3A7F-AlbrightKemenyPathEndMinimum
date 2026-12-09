@@ -1,0 +1,104 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite connected simple undirected graph $G$ and distinct vertices $a,b$, give the unordered pair $\\{a,b\\}$ an additional weight $t$.",
+      "id": "pair-perturbation",
+      "lean_fragment": "G.adjMatrix ℝ + t • (Matrix.single a b 1 + Matrix.single b a 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $D(t)$ for the diagonal matrix of row sums of $A(t)$ and set $L(t)=I-D(t)^{-1/2}A(t)D(t)^{-1/2}$.",
+      "id": "normalized-spectrum",
+      "lean_fragment": "1 - Matrix.of fun i j => A i j / (Real.sqrt (∑ k, A i k) * Real.sqrt (∑ k, A j k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $K(t)$ as the sum of the reciprocals of the nonzero eigenvalues of $L(t)$, with multiplicity",
+      "id": "kemeny-constant",
+      "lean_fragment": "(((AlbrightKemenyMinimum.normLap A).charpoly.roots.filter (· ≠ 0)).map (·⁻¹)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every integer $n\\ge 3$, the derivative $\\partial_{0,n-1}K(P_n)$ exists and attains the minimum",
+      "id": "path-attainment",
+      "lean_fragment": "∀ (n : ℕ) (hn : 3 ≤ n), ∃ dP : ℝ,\n    HasDerivAt (fun t => AlbrightKemenyMinimum.kemeny\n      (AlbrightKemenyMinimum.paramAdj (SimpleGraph.pathGraph n)\n        ⟨0, by omega⟩ ⟨n - 1, by omega⟩ t)) dP 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\partial_{0,n-1}K(P_n)\\le \\partial_{ab}K(G)",
+      "id": "universal-lower-comparison",
+      "lean_fragment": "∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (a b : Fin n) (dG : ℝ),\n      G.Connected → a ≠ b →\n      HasDerivAt (fun t => AlbrightKemenyMinimum.kemeny\n        (AlbrightKemenyMinimum.paramAdj G a b t)) dG 0 →\n      dP ≤ dG",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0f7fcc0d9a0229266cd520fc2914e827b198f5f6",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether adding weight between the endpoints of a path gives the smallest derivative among connected simple graphs of the same order and all distinct vertex pairs.",
+      "credit": "Connor Albright, Kimberly P. Hadaway, Ari Holcombe Pomerance, Joel Jeffries, Kate J. Lorenzen and Abigail K. Nix posed the assertion in arXiv:2211.01495v1 (2022) and retained it in v2 (2023), the cited version. TrureTuring independently gives the Lean refutation at order 23.",
+      "motivation": "Kemeny's constant measures random-walk access across a connected graph. Its edge derivative measures the first-order change when one pair receives additional weight.",
+      "statement": "For a finite connected simple undirected graph $G$ and distinct vertices $a,b$, give the unordered pair $\\{a,b\\}$ an additional weight $t$. Thus $A(t)=A_G+t(E_{ab}+E_{ba})$, where $A_G$ is the adjacency matrix and $E_{ij}$ is the matrix unit. Write $D(t)$ for the diagonal matrix of row sums of $A(t)$ and set $L(t)=I-D(t)^{-1/2}A(t)D(t)^{-1/2}$. Define $K(t)$ as the sum of the reciprocals of the nonzero eigenvalues of $L(t)$, with multiplicity, and write $\\partial_{ab}K(G)$ for its derivative at $t=0$.\n\nLet $P_n$ be the path with vertices $0,\\ldots,n-1$ in order. Is it true that for every integer $n\\ge 3$, the derivative $\\partial_{0,n-1}K(P_n)$ exists and attains the minimum over all finite connected simple graphs $G$ of order $n$ and all distinct vertex pairs $\\{a,b\\}$? Equivalently, is\n$$\n\\partial_{0,n-1}K(P_n)\\le \\partial_{ab}K(G)\n$$\nfor every such $G$ and pair with a derivative at zero?",
+      "title": "Does the path-end nonedge minimize the edge derivative of Kemeny’s constant? (Albright et al., Conjecture 3.5)"
+    },
+    "zh": {
+      "contribution": "本题对应猜想 3.5 第一句。对固定阶数，问路径两端之间增加权重所产生的导数，是否达到所有同阶连通简单图及不同顶点对中的最小值。",
+      "credit": "Connor Albright、Kimberly P. Hadaway、Ari Holcombe Pomerance、Joel Jeffries、Kate J. Lorenzen 与 Abigail K. Nix 在 arXiv:2211.01495v1（2022 年）提出此断言，所引 v2（2023 年）保留原题号。TrureTuring 后来给出 23 阶反例的 Lean 否证。",
+      "motivation": "凯梅尼常数描述连通图上随机游走到达按平稳分布抽取的顶点所需的平均步数。边导数衡量增加一对顶点之间的权重时，凯梅尼常数的一阶变化。",
+      "statement": "设 $G$ 为有限连通无向简单图，$a,b$ 为两个不同顶点。把无序顶点对 $\\{a,b\\}$ 的权重增加 $t$，取 $A(t)=A_G+t(E_{ab}+E_{ba})$，其中 $A_G$ 为邻接矩阵，$E_{ij}$ 为矩阵单位。令 $D(t)$ 为以 $A(t)$ 的各行和为对角元的矩阵，令 $L(t)=I-D(t)^{-1/2}A(t)D(t)^{-1/2}$。定义 $K(t)$ 为 $L(t)$ 的所有非零特征值的倒数之和，按重数计入，记其在 $t=0$ 的导数为 $\\partial_{ab}K(G)$。\n\n设 $P_n$ 为顶点依次为 $0,\\ldots,n-1$ 的路径图。对每个整数 $n\\ge 3$，端点非边的导数 $\\partial_{0,n-1}K(P_n)$ 是否存在，并且是所有 $n$ 阶有限连通简单图 $G$ 及不同顶点对 $\\{a,b\\}$ 的相应导数中的最小值？等价地，对每个上述 $G$ 及在零点有导数的顶点对，是否都有\n$$\n\\partial_{0,n-1}K(P_n)\\le \\partial_{ab}K(G)\n$$",
+      "title": "路径端点非边能否使凯梅尼常数的边导数最小？（Albright 等，猜想 3.5）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-032959-3A7F-AlbrightKemenyPathEndMinimum",
+  "review_scope": {
+    "boundary_cases": "The path endpoint nonedge requires n ≥ 3. The two possible orders of each chosen pair yield identical perturbations.",
+    "correspondence": {
+      "conclusion": "For each n ≥ 3 the path-end derivative exists and its value is at most the value for each connected simple graph and each distinct pair. This proves attainment because the path and its own endpoint pair belong to the comparison domain.",
+      "correspondence": "Relabel the vertices by Fin n. The symmetric perturbation, degree sums and spectral roots agree throughout a neighborhood of zero. Differentiating the same scalar function and using uniqueness of its derivative gives the manuscript inequality.",
+      "definitions": "Each unordered pair of distinct vertices gives one real direction. Both entries of that pair increase by t and the weighted degrees are recomputed from row sums. For a connected simple graph of order at least three, degrees are positive at zero and remain positive near zero. The real symmetric normalized Laplacian then has all its characteristic roots in ℝ, counted with their multiplicities.",
+      "hypotheses": "The path has ordered labels 0 through n−1. The endpoints become distinct and nonadjacent exactly from order three on. The path and every comparison graph have the same order. The unweighted finite connected simple graph and distinct vertex conditions agree with Sections 1 and 2.",
+      "reviewer": "site-review-vhs7pBs7fCfNNka7UKkp1uRJlpdMnemk6oa44amUY5A",
+      "scope": "Section 3.2, Conjecture 3.5, first sentence, p. 19 in arXiv:2211.01495v2. Its second sentence states cubic growth for the derivative of the path family.",
+      "source_statement": "Section 3.2, Conjecture 3.5, first sentence, p. 19 in arXiv:2211.01495v2. Its second sentence states cubic growth for the derivative of the path family."
+    },
+    "dependencies": "Mathlib finite simple graphs and pathGraph, real characteristic polynomial roots of a real symmetric matrix, and HasDerivAt. The target has no dependency on TrureTuring's refutation.",
+    "domains": "The path has ordered labels 0 through n−1. The endpoints become distinct and nonadjacent exactly from order three on. The path and every comparison graph have the same order. An adjacency decision instance exists on each finite labelled graph. The weights and derivative values are real.",
+    "nonvacuity": "At zero, connectedness gives a one-dimensional kernel. Near zero, the square-root degree vector still spans the kernel by continuity of a nonzero rank minor. For the orthogonal projection Q onto this smoothly varying line, K(t) = tr((L(t) + Q(t))⁻¹) − 1. This identity gives differentiability near zero and the same derivative from positive t for a nonedge. The path is one of the comparison graphs.",
+    "preparer": "site-publication-0f7fcc0d9a0229266cd520fc2914e827b198f5f6",
+    "reviewer": "site-review-vhs7pBs7fCfNNka7UKkp1uRJlpdMnemk6oa44amUY5A",
+    "source_sha256": "7eff6d0ccfe4e206a3751dd0f714942bc88b79dca1814505d4b348c071164adb",
+    "target_digest": "aa44840cc34d3328fff85dee44314dc074f79fc85de599e3cd12ca99e70a7135"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Connor Albright",
+      "Kimberly P. Hadaway",
+      "Ari Holcombe Pomerance",
+      "Joel Jeffries",
+      "Kate J. Lorenzen",
+      "Abigail K. Nix"
+    ],
+    "locator": "§3.2, Conjecture 3.5, first sentence, p. 19. See §1 and §2, pp. 2–4, for the definitions and §3, p. 15, for the derivative of Kemeny’s constant.",
+    "path": "README.md",
+    "prior_credit": "Albright et al. proposed path-end minimality and reported the comparison on small graphs. TrureTuring gives a strict order-23 counterexample using the missing chord between the two attachment vertices of a barbell.",
+    "revision": "0f7fcc0d9a0229266cd520fc2914e827b198f5f6",
+    "sha256": "7eff6d0ccfe4e206a3751dd0f714942bc88b79dca1814505d4b348c071164adb"
+  },
+  "source_digest": "7eff6d0ccfe4e206a3751dd0f714942bc88b79dca1814505d4b348c071164adb",
+  "sources": {
+    "README.md": {
+      "sha256": "7eff6d0ccfe4e206a3751dd0f714942bc88b79dca1814505d4b348c071164adb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.AdjMatrix\nimport Mathlib.Combinatorics.SimpleGraph.Hasse\n\n/- The spectral definitions follow TrureTuring's AlbrightKemenyEdgeDerivativeRefutation\n   at 150fa8326d7ceb83d193426db10090878718f520. -/\n\nopen Matrix\nopen scoped BigOperators\n\n/-- Add weight t to both adjacency entries of the unordered pair {a,b}. -/\nnoncomputable def AlbrightKemenyMinimum.paramAdj {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (a b : Fin n) (t : ℝ) :\n    Matrix (Fin n) (Fin n) ℝ :=\n  G.adjMatrix ℝ + t • (Matrix.single a b 1 + Matrix.single b a 1)\n\n/-- The degree at each vertex is the row sum of the perturbed adjacency matrix. -/\nnoncomputable def AlbrightKemenyMinimum.normLap {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ :=\n  1 - Matrix.of fun i j => A i j / (Real.sqrt (∑ k, A i k) * Real.sqrt (∑ k, A j k))\n\n/-- Sum the reciprocals of the nonzero normalized-Laplacian eigenvalues with multiplicity. -/\nnoncomputable def AlbrightKemenyMinimum.kemeny {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n  (((AlbrightKemenyMinimum.normLap A).charpoly.roots.filter (· ≠ 0)).map (·⁻¹)).sum\n\n/-- The first sentence of Conjecture 3.5, arXiv:2211.01495v2.\nFor each order with a nonedge joining the path endpoints, its derivative attains a lower bound. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 3 ≤ n), ∃ dP : ℝ,\n    HasDerivAt (fun t => AlbrightKemenyMinimum.kemeny\n      (AlbrightKemenyMinimum.paramAdj (SimpleGraph.pathGraph n)\n        ⟨0, by omega⟩ ⟨n - 1, by omega⟩ t)) dP 0 ∧\n    ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (a b : Fin n) (dG : ℝ),\n      G.Connected → a ≠ b →\n      HasDerivAt (fun t => AlbrightKemenyMinimum.kemeny\n        (AlbrightKemenyMinimum.paramAdj G a b t)) dG 0 →\n      dP ≤ dG\n",
+    "state": "preparing",
+    "target_digest": "aa44840cc34d3328fff85dee44314dc074f79fc85de599e3cd12ca99e70a7135"
+  },
+  "target_id": "proposition"
+}
